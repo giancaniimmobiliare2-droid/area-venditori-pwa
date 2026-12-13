@@ -1,0 +1,89 @@
+{
+  "apiEndpoint": "",
+  "immobili": [
+    {
+      "codice": "FAV-101",
+      "pin": "2026",
+      "proprietario": "Mario Rossi",
+      "titolo": "Casa Indipendente Ristrutturata con Terrazza — Favara",
+      "indirizzo": "Via Vittorio Emanuele 42, Favara (AG)",
+      "prezzo": "€ 165.000",
+      "superficie": "145 metri quadri",
+      "foto": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+      "faseCorrente": 3,
+      "fasi": [
+        "Incarico",
+        "Foto/Video",
+        "Pubblicazione Portali",
+        "Visite",
+        "Proposta",
+        "Rogito"
+      ],
+      "contatori": {
+        "visiteEffettuate": 7,
+        "richiesteRicevute": 19,
+        "portaliAttivi": 8
+      },
+      "visite": [
+        {
+          "data": "12/12/2026",
+          "ora": "11:00",
+          "esito": "Molto interessato",
+          "feedback": "Coppia interessata alla terrazza e alle rifiniture interne; richiesta simulazione mutuo in corso."
+        },
+        {
+          "data": "08/12/2026",
+          "ora": "16:30",
+          "esito": "Feedback positivo",
+          "feedback": "Apprezzati gli spazi luminosi di 145 metri quadri e la zona centrale servita."
+        },
+        {
+          "data": "03/12/2026",
+          "ora": "10:15",
+          "esito": "Seconda visita valutata",
+          "feedback": "Acquirente da fuori provincia, interessato a verificare la disposizione del piano terra."
+        },
+        {
+          "data": "27/11/2026",
+          "ora": "17:00",
+          "esito": "Visita conoscitiva",
+          "feedback": "Confronto con altre soluzioni in zona; piaciuto molto lo stato di manutenzione."
+        }
+      ],
+      "documenti": [
+        {
+          "id": "doc-incarico",
+          "titolo": "Incarico di Vendita Esclusiva Firmato",
+          "categoria": "Contratto",
+          "data": "15/10/2026",
+          "formato": "PDF",
+          "descrizione": "Mandato ufficiale registrato — Codice FAV-101 — Immobiliare Giancani."
+        },
+        {
+          "id": "doc-planimetria",
+          "titolo": "Planimetria Catastale Verificata",
+          "categoria": "Catasto",
+          "data": "22/10/2026",
+          "formato": "PDF",
+          "descrizione": "Rilievo conforme per superficie totale di 145 metri quadri."
+        },
+        {
+          "id": "doc-ape",
+          "titolo": "Attestato Prestazione Energetica (APE)",
+          "categoria": "Certificazione",
+          "data": "02/11/2026",
+          "formato": "PDF",
+          "descrizione": "Attestato valido 10 anni consegnato in fascicolo vendita."
+        },
+        {
+          "id": "doc-report",
+          "titolo": "Report Mensile Pubblicazioni & Visite",
+          "categoria": "Report",
+          "data": "10/12/2026",
+          "formato": "PDF",
+          "descrizione": "Riepilogo completo contatti su portali verificati e social ufficiali."
+        }
+      ]
+    }
+  ]
+}

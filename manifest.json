@@ -1,0 +1,26 @@
+{
+  "name": "Immobiliare Giancani - Venditori",
+  "short_name": "Giancani Venditori",
+  "description": "Area Venditori ufficiale Immobiliare Giancani: monitora visite, fasi della vendita, documenti e contatta l'agenzia.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "it-IT",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

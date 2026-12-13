@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Immobiliare Giancani - Venditori</title>
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Giancani Venditori">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-brand">
+      <img src="./assets/logo_giancani.png" alt="Logo Immobiliare Giancani">
+      <div>
+        <div class="header-title">Area Venditori</div>
+        <span class="header-sub">Immobiliare Giancani</span>
+      </div>
+    </div>
+    <button type="button" id="appVersionBadge" class="ver-pill" onclick="checkAppVersion(true)" title="Tocca per verificare aggiornamenti">v1.0.0</button>
+  </header>
+
+  <main class="main-wrap">
+    <div id="updateBanner" class="update-banner" style="display:none;">
+      <span id="updateBannerText">🚀 Nuova versione disponibile!</span>
+      <button type="button" class="btn-sm" onclick="applyAppUpdate()">Aggiorna ora</button>
+    </div>
+
+    <div id="installBanner" class="install-banner" style="display:none;">
+      <div>
+        <strong>📲 Installa App sul telefono</strong>
+        <span>Accesso diretto dalla Home senza App Store</span>
+      </div>
+      <button type="button" id="btnInstallApp" class="btn-primary" style="padding:8px 12px; font-size:12.5px;" onclick="triggerInstallPrompt()">Installa</button>
+    </div>
+
+    <div id="iosGuideBox" class="ios-guide" style="display:none;">
+      <span>🍏 <strong>Su iPhone:</strong> tocca <strong>Condividi</strong> (⬆️ in basso) poi <strong>"Aggiungi alla schermata Home"</strong>.</span>
+      <button type="button" class="btn-sm" onclick="this.parentElement.style.display='none'">OK</button>
+    </div>
+
+    <!-- LOGIN RAPIDO CODICE + PIN -->
+    <section id="loginView" class="card">
+      <h2>🔐 Accesso Proprietari</h2>
+      <p class="muted">Inserisci il <strong>Codice Immobile</strong> e il <strong>PIN personale</strong> per seguire in tempo reale l'andamento della tua vendita.</p>
+      <div class="form-stack">
+        <input type="text" id="inpCodice" placeholder="Codice Immobile (es. FAV-101)" autocomplete="username">
+        <input type="password" id="inpPin" placeholder="PIN (es. 2026)" inputmode="numeric" autocomplete="current-password">
+        <button type="button" class="btn-primary" onclick="loginVenditore()">🔓 Entra nella Tua Area</button>
+        <button type="button" class="btn-outline" onclick="fillDemoCredentials()">🧪 Prova Demo (FAV-101 / 2026)</button>
+        <div id="loginErr" class="err-msg" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- AREA DASHBOARD CLIENTE -->
+    <div id="appView" style="display:none; flex-direction:column; gap:12px;">
+      <section id="tab-home" class="tab-panel active">
+        <div class="card card-dark">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span id="propCodeBadge" class="meta-chip">Cod: FAV-101</span>
+            <button type="button" class="btn-sm" onclick="logoutVenditore()">🚪 Esci</button>
+          </div>
+          <img id="propPhoto" class="hero-img" src="./assets/logo_giancani.png" alt="Foto immobile">
+          <h2 id="propTitle">Immobile in Gestione</h2>
+          <p id="propAddress" class="muted"></p>
+          <div class="prop-meta-row">
+            <span id="propPrice" class="meta-chip"></span>
+            <span id="propSurface" class="meta-chip"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📊 Stato Avanzamento Vendita</h3>
+          <div id="stepsTrack" class="steps-track"></div>
+        </div>
+
+        <div class="card">
+          <h3>🚀 Riepilogo Attività</h3>
+          <div class="kpi-grid">
+            <div class="kpi-box"><strong id="cntVisite">0</strong><span>Visite fatte</span></div>
+            <div class="kpi-box"><strong id="cntRichieste">0</strong><span>Richieste</span></div>
+            <div class="kpi-box"><strong id="cntPortali">0</strong><span>Portali attivi</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-visite" class="tab-panel">
+        <div class="card">
+          <h3>🗓️ Cronologia Visite &amp; Feedback</h3>
+          <p class="muted" style="margin-bottom:10px;">Resoconto aggiornato delle visite svolte con i potenziali acquirenti.</p>
+          <div id="visitsList"></div>
+        </div>
+      </section>
+
+      <section id="tab-documenti" class="tab-panel">
+        <div class="card">
+          <h3>📂 Documenti della Vendita</h3>
+          <p class="muted" style="margin-bottom:10px;">Fascicolo sempre pronto per scaricare o consultare i tuoi atti.</p>
+          <div id="docsList"></div>
+        </div>
+      </section>
+
+      <section id="tab-contatti" class="tab-panel">
+        <div class="card">
+          <h3>📞 Contatto Diretto Agenzia</h3>
+          <p class="muted" style="margin-bottom:12px;">Il tuo consulente Immobiliare Giancani è sempre disponibile per chiarimenti e aggiornamenti.</p>
+          <div class="form-stack">
+            <a id="waContactBtn" class="btn-wa" href="https://wa.me/393201667156" target="_blank" rel="noopener">💬 Scrivi su WhatsApp (+39 3201667156)</a>
+            <a class="btn-outline" href="tel:+393201667156">📞 Chiama Agenzia: 320 166 7156</a>
+            <a class="btn-outline" href="https://www.immobiliaregiancani.it/" target="_blank" rel="noopener">🌐 Sito Ufficiale Immobiliare Giancani</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🔄 Versione App &amp; Aggiornamenti</h3>
+          <div id="versionInfoBox" class="version-box">Versione installata: <strong>v1.0.0</strong></div>
+          <div class="form-stack">
+            <button type="button" class="btn-primary" onclick="checkAppVersion(true)">🔄 Verifica Aggiornamenti</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <a id="waFloatingBtn" class="wa-fab" href="https://wa.me/393201667156" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+  <nav id="bottomNav" class="bottom-nav" style="display:none;">
+    <button type="button" class="active" data-tab="tab-home" onclick="switchTab('tab-home', this)">🏠<span>Home</span></button>
+    <button type="button" data-tab="tab-visite" onclick="switchTab('tab-visite', this)">🗓️<span>Visite</span></button>
+    <button type="button" data-tab="tab-documenti" onclick="switchTab('tab-documenti', this)">📂<span>Documenti</span></button>
+    <button type="button" data-tab="tab-contatti" onclick="switchTab('tab-contatti', this)">📞<span>Contatti</span></button>
+  </nav>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
