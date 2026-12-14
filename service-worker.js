@@ -1,4 +1,4 @@
-const CACHE_NAME = 'giancani-app-venditori-v1.0.0';
+const CACHE_NAME = 'giancani-app-venditori-v1.0.1';
 const PRECACHE_URLS = ['./', './index.html', './manifest.json', './css/app.css', './js/app.js', './mock_data.json', './assets/icon-192.png', './assets/icon-512.png', './assets/logo_giancani.png'];
 
 self.addEventListener('install', event => {

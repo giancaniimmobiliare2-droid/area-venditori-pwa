@@ -1,4 +1,4 @@
-const LOCAL_VERSION = '1.0.0';
+const LOCAL_VERSION = '1.0.1';
 const WA_PHONE = '393201667156';
 const SESSION_KEY = 'giancani_pwa_venditore_v1';
 
@@ -76,18 +76,32 @@ window.addEventListener('beforeinstallprompt', (event) => {
 });
 
 async function triggerInstallPrompt() {
-  if (!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  try { await deferredInstallPrompt.userChoice; } catch (e) {}
-  deferredInstallPrompt = null;
-  const banner = document.getElementById('installBanner');
-  if (banner) banner.style.display = 'none';
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    try { await deferredInstallPrompt.userChoice; } catch (e) {}
+    deferredInstallPrompt = null;
+    const banner = document.getElementById('installBanner');
+    if (banner) banner.style.display = 'none';
+    return;
+  }
+  const guide = document.getElementById('iosGuideBox');
+  const txt = document.getElementById('iosGuideText');
+  const ua = navigator.userAgent || '';
+  const isIos = /iPad|iPhone|iPod/.test(ua);
+  if (txt) {
+    txt.innerHTML = isIos
+      ? '🍏 <strong>Su iPhone (2 secondi):</strong> tocca <strong>Condividi</strong> (⬆️ in basso) e poi <strong>"Aggiungi alla schermata Home"</strong>.'
+      : '🤖 <strong>Su Android:</strong> tocca il menu <strong>⋮</strong> del browser in alto a destra e seleziona <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.';
+  }
+  if (guide) guide.style.display = 'flex';
 }
 
 function detectIosInstallGuide() {
   const ua = navigator.userAgent || '';
   const isIos = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  const banner = document.getElementById('installBanner');
+  if (isStandalone && banner) banner.style.display = 'none';
   const iosBox = document.getElementById('iosGuideBox');
   if (isIos && !isStandalone && iosBox) {
     iosBox.style.display = 'flex';
